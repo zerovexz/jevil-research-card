@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite these notes when referencing the research."
+type: report
+title: "Jevil: Minecraft MaaS Research Notes"
+authors:
+  - name: "zerovexz"
+repository-code: "https://github.com/zerovexz/jevil-analysis"
+url: "https://github.com/zerovexz/jevil-analysis"
+abstract: "Work-in-progress research card on the Jevil Minecraft MaaS family, collecting sourced public facts, clearly marked inferences, a reported sample hash, and a starter YARA rule."
+keywords:
+  - "malware-analysis"
+  - "reverse-engineering"
+  - "minecraft"
+  - "maas"
+  - "yara"
+  - "cybersecurity"
+license: MIT
+version: 1.1.0
+date-released: "2026-12-25"
