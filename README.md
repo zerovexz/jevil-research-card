@@ -40,3 +40,7 @@ All content here is an original summary written from public sources, not a copy 
 - https://jarscanner.org/docs/verdicts
 - https://bazaar.abuse.ch/browse/tag/jevil
 - https://bazaar.abuse.ch/sample/f89f12b79f9b76d6b825b02b78494615b7de4c3b3052d870d133e76f21b126de/
+
+---
+
+Revision history is kept in [CHANGELOG.md](CHANGELOG.md).
