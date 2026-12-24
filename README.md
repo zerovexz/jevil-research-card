@@ -1,43 +1,42 @@
-# Jevil — Starter Notes
+# Jevil research card
 
-Original analysis notes on **Jevil**, a newer malware-as-a-service (MaaS) family targeting
-Minecraft mods. Public reporting on Jevil is sparse, so this repo records what is known
-and a detection approach rather than a deep behavioral teardown.
+**Status: work in progress.** Notes are still being collected and revised.
 
-Written from public reporting; original summary, not a copy of any existing write-up.
-Sources credited at the bottom.
+Jevil is a newer Minecraft-targeted malware-as-a-service (MaaS) family. Because public reporting is thin, this repository separates what is actually sourced from what is only a pattern-based guess, and keeps a starter detection rule rather than pretending to a full behavioural teardown.
 
-## Family snapshot
+All content here is an original summary written from public sources, not a copy of an existing write-up. Links are listed at the end.
 
-| Field | Value |
-|---|---|
-| Type | MaaS RAT / payload family |
-| Target | Minecraft mods |
-| Notable bundling | One MalwareBazaar sample bundled with a legitimate "Claude Setup" app |
-| Tracked alongside | Adamrat, Agent77, BambooWare, Crybound, FunRat, JRat, Silentnet, Stealex, Synapse, WeedHack |
+## Quick facts
 
-## What is known
+- **Family type:** MaaS RAT / payload family.
+- **Lure:** Minecraft mods.
+- **Delivery example:** one MalwareBazaar sample arrived bundled with a legitimate "Claude Setup" installer.
+- **Neighbours in the tracker:** Adamrat, Agent77, BambooWare, Crybound, FunRat, JRat, Silentnet, Stealex, Synapse, WeedHack.
 
-- Jevil is tracked as a distinct family by jarscanner and appears under the MalwareBazaar
-  tag `jevil, maas, rat`.
-- At least one reported sample was **bundled with a legitimate installer** ("Claude
-  Setup"), illustrating the bundle-and-ride delivery pattern common to Minecraft MaaS
-  families.
-- The family sits in the same ecosystem as SilentNet and WeedHack (Minecraft-targeting
-  MaaS), so the detection surface overlaps: mod masquerade, runtime payload fetch,
-  credential/session collection.
+## Confirmed observations
 
-## Repo map
+1. jarscanner tracks Jevil as its own family; MalwareBazaar carries samples under the tag `jevil, maas, rat`.
+2. A reported sample was shipped alongside a legitimate **"Claude Setup"** application. That is the bundle-and-ride pattern seen across Minecraft MaaS families.
+3. Jevil shares an ecosystem with Silentnet and WeedHack, so look for the same surface: a mod masquerade, a payload fetched at runtime, and collection of credentials or session material.
 
-- `notes/known-facts.md` — known facts, ecosystem positioning, detection approach
-- `notes/indicators.md` — indicators (including the reported sample hash)
-- `rules/jevil_starter.yar` — starter YARA rule
+## Inferred (needs sample validation)
 
-## Sources
+- A loader plus runtime-fetched second stage.
+- Theft of session tokens and browser or credential data.
+- No public detail yet on the C2, persistence, or exfiltration path; confirm against a real sample or detonation.
+- Sharing infrastructure with SilentNet or WeedHack is **unconfirmed**.
+
+## What lives where
+
+| File | Contents |
+| --- | --- |
+| [`notes/known-facts.md`](notes/known-facts.md) | Sourced facts, ecosystem positioning, inferred items, and open questions |
+| [`notes/indicators.md`](notes/indicators.md) | Confirmed indicator table plus inferred and detection ideas |
+| [`rules/jevil_starter.yar`](rules/jevil_starter.yar) | Starter YARA rule for triage |
+
+## Public sources
 
 - https://jarscanner.org/docs/changelog
 - https://jarscanner.org/docs/verdicts
 - https://bazaar.abuse.ch/browse/tag/jevil
 - https://bazaar.abuse.ch/sample/f89f12b79f9b76d6b825b02b78494615b7de4c3b3052d870d133e76f21b126de/
-
-> Archived starter card; a later commit marks the notes as work in progress.
