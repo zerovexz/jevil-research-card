@@ -2,6 +2,12 @@
 
 Changes to the Jevil research notes.
 
+## v1.2.0 - 2026-12-25
+
+- Renamed the repository to `jevil-research-card`.
+- Updated the README title, citation metadata, and repository links for the new name.
+- No change to the underlying analysis.
+
 ## v1.1.0 - 2026-12-25
 
 - Rewrote the README as a research card and moved notes and rule into `notes/` and `rules/`.

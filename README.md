@@ -1,4 +1,4 @@
-# Jevil research card
+# Jevil Research Card
 
 **Status: work in progress.** Notes are still being collected and revised.
 
