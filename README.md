@@ -1,46 +1,36 @@
-# Jevil Research Card
+# Jevil
 
-**Status: work in progress.** Notes are still being collected and revised.
+A newer Minecraft rat that people rent out. There isn't much public info on it, so this
+is just notes for now. I haven't taken a sample apart.
 
-Jevil is a newer Minecraft-targeted malware-as-a-service (MaaS) family. Because public reporting is thin, this repository separates what is actually sourced from what is only a pattern-based guess, and keeps a starter detection rule rather than pretending to a full behavioural teardown.
+I keep what has a source apart from what I'm guessing.
 
-All content here is an original summary written from public sources, not a copy of an existing write-up. Links are listed at the end.
+## What has a source
 
-## Quick facts
+- jarscanner tracks Jevil as its own family. MalwareBazaar has samples tagged
+  `jevil, maas, rat`.
+- One sample came bundled with a real "Claude Setup" installer.
+- It spreads through Minecraft mods, like SilentNet and WeedHack.
 
-- **Family type:** MaaS RAT / payload family.
-- **Lure:** Minecraft mods.
-- **Delivery example:** one MalwareBazaar sample arrived bundled with a legitimate "Claude Setup" installer.
-- **Neighbours in the tracker:** Adamrat, Agent77, BambooWare, Crybound, FunRat, JRat, Silentnet, Stealex, Synapse, WeedHack.
+## What I'm guessing
 
-## Confirmed observations
+- A small loader that downloads the rest later
+- It steals Minecraft logins and browser data
 
-1. jarscanner tracks Jevil as its own family; MalwareBazaar carries samples under the tag `jevil, maas, rat`.
-2. A reported sample was shipped alongside a legitimate **"Claude Setup"** application. That is the bundle-and-ride pattern seen across Minecraft MaaS families.
-3. Jevil shares an ecosystem with Silentnet and WeedHack, so look for the same surface: a mod masquerade, a payload fetched at runtime, and collection of credentials or session material.
+I don't know its server, how it stays on a PC, or whether it shares anything with
+SilentNet or WeedHack.
 
-## Inferred (needs sample validation)
+## Files
 
-- A loader plus runtime-fetched second stage.
-- Theft of session tokens and browser or credential data.
-- No public detail yet on the C2, persistence, or exfiltration path; confirm against a real sample or detonation.
-- Sharing infrastructure with SilentNet or WeedHack is **unconfirmed**.
+- [`notes/known-facts.md`](notes/known-facts.md): the longer version, with open questions
+- [`notes/indicators.md`](notes/indicators.md): indicators and ideas for catching it
+- [`rules/jevil_starter.yar`](rules/jevil_starter.yar): a first YARA rule
 
-## What lives where
-
-| File | Contents |
-| --- | --- |
-| [`notes/known-facts.md`](notes/known-facts.md) | Sourced facts, ecosystem positioning, inferred items, and open questions |
-| [`notes/indicators.md`](notes/indicators.md) | Confirmed indicator table plus inferred and detection ideas |
-| [`rules/jevil_starter.yar`](rules/jevil_starter.yar) | Starter YARA rule for triage |
-
-## Public sources
+## Sources
 
 - https://jarscanner.org/docs/changelog
 - https://jarscanner.org/docs/verdicts
 - https://bazaar.abuse.ch/browse/tag/jevil
 - https://bazaar.abuse.ch/sample/f89f12b79f9b76d6b825b02b78494615b7de4c3b3052d870d133e76f21b126de/
 
----
-
-Revision history is kept in [CHANGELOG.md](CHANGELOG.md).
+Changes are in [CHANGELOG.md](CHANGELOG.md).
